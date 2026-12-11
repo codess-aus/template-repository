@@ -36,3 +36,6 @@ explaining what the skill does and when to use it, followed by its instructions.
 
 Only `SKILL.md` is required. The `.gitkeep` files keep otherwise empty resource
 directories in Git; remove them when adding actual resources.
+
+# Prompt to copy to skill to another repo from the new repo
+Copy the complete .github/skills/immersive-story-pitch/ directory from the default branch of codess-aus/template-repository into the same path in this repository. Include all nested files, benchmark images, references, and scripts. Preserve relative paths, leave unrelated files unchanged, and open a pull request.
