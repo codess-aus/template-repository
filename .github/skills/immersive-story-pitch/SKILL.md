@@ -1,6 +1,6 @@
 ---
 name: immersive-story-pitch
-description: Build responsive, accessible, high-contrast cinematic story websites at HEARTBEAT's production standard, with bespoke imagery, living environments, choreographed animation, designed soundscapes, expressive narration, a playable pitch, and current, source-backed technical workshop content. Use for immersive narrative experiences in any theme or world, such as ocean, forest, cyberpunk, a developer-tool brand, or an abstract concept; transfer the craft, not the space aesthetic.
+description: Build responsive, accessible, high-contrast cinematic story websites at HEARTBEAT's production standard, with bespoke imagery, living environments, choreographed animation, designed soundscapes, expressive narration, a playable pitch, and current, source-backed technical workshop content, and deploy them to GitHub Pages. Use for immersive narrative experiences in any theme or world, such as ocean, forest, cyberpunk, a developer-tool brand, or an abstract concept; transfer the craft, not the space aesthetic.
 ---
 
 # Immersive story pitch
@@ -73,6 +73,9 @@ rather than quietly shipping less.
 12. **Technical workshop-ready content.** Use the authoritative learning sources
     below, verify current-year updates, and provide practical, reproducible
     exercises. Cinematic storytelling must never obscure technical instructions.
+13. **GitHub Pages deployment.** Publish the finished website to GitHub Pages
+    using a repository-owned GitHub Actions workflow. A local preview or build
+    alone is not delivery; verify the live site and provide its deployed URL.
 
 ## Imagery: the single biggest difference
 
@@ -234,6 +237,33 @@ unless the user is authorised to make that claim.
 - Verify asset paths under the real deployment base path and run the project's
   build and tests.
 
+## GitHub Pages publishing (required)
+
+- Build a static site using the project's existing toolchain. GitHub Pages
+  serves static files, not a server-side application; keep runtime secrets out
+  of the published HTML, JavaScript and assets.
+- Reuse or update an existing Pages workflow rather than adding a competing
+  deployment. Otherwise, add one under `.github/workflows/` that builds on pushes
+  to the default branch and supports manual runs with `workflow_dispatch`.
+  Pull requests may build for validation but must not publish the production site.
+- Set **Settings > Pages > Build and deployment > Source** to **GitHub Actions**.
+  Follow the current [custom Pages workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
+  and use supported versions of `actions/configure-pages`,
+  `actions/upload-pages-artifact` and `actions/deploy-pages`. Upload the generated
+  static output, not the source tree. Grant `contents: read` for checkout and
+  scope `pages: write` and `id-token: write` to the deployment job, which must use
+  the `github-pages` environment.
+- Configure the build's base URL for the actual Pages destination. Project sites
+  normally live under `/<repository>/`; account sites and custom domains may use
+  `/`. Check images, fonts, scripts, styles, audio and navigation at that base
+  path, including direct loads of any nested pages.
+- Document the build command, output directory, publishing setup and how to
+  redeploy. After the deployment succeeds, open the live Pages URL and verify
+  that scenes, assets, theme switching and pitch mode work there. Return that
+  URL in the final summary. If permissions, repository settings or a pending
+  merge prevent deployment, report the exact blocker and remaining action;
+  never present a local preview or a predicted URL as a verified deployment.
+
 ## Cinematic gate: do not finish until this passes
 
 First pass the accessibility and workshop gate: check responsive reflow, zoom,
@@ -242,6 +272,10 @@ persistence, computed text sizes of at least 18px, and measured text contrast
 of at least 7:1 over every scene background in both modes. Check workshop
 exercises, citations, the verification date and current-year source coverage.
 These are mandatory pass/fail checks, not points that visuals can offset.
+
+Also pass the publishing gate: confirm a successful GitHub Pages deployment
+and check the live site at its real base path, or explicitly report deployment
+as blocked.
 
 Capture screenshots of the cold open, hero, a mid-story scene, the finale and
 pitch mode at 1440x900 and on mobile in both light and dark modes. Place each
