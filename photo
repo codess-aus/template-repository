@@ -1,0 +1,12 @@
+Edit this original photograph using traditional, non-generative photographic processing.
+
+Treat the person as a locked, protected foreground layer.
+
+- Preserve my original face, facial features, expression, glasses, hair, body proportions, pose and clothing pixel for pixel.
+- Do not regenerate, redraw, reconstruct, retouch or reinterpret me.
+- Apply the requested changes exclusively to the background using a subject mask.
+- Use traditional colour correction to reduce unwanted colour bleed.
+- Apply a subtle, natural portrait blur to the background.
+- Preserve the original composition, perspective and resolution.
+
+Use programmatic image processing rather than generative AI. If you cannot make an edit without reconstructing my face, leave my face untouched.
